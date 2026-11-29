@@ -1,0 +1,6 @@
+[
+  { "name": "1-title.jpg", "query": "?shot=title&seed=20261129" },
+  { "name": "2-mining.jpg", "query": "?shot=play&seed=20261129" },
+  { "name": "3-inverted.jpg", "query": "?shot=twist&seed=20261129" },
+  { "name": "4-fall.jpg", "query": "?shot=fall&seed=20261129" }
+]

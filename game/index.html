@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FALLWARD — the sky is the floor</title>
+    <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAeElEQVR4AcyPQQqAIBBFPy5a1N6I7tGm7tRZulNtukdE7VsXLv4gQuCgC4XHx1GfM6au7JuCQeLKJ5jvHRrYeL4OaNSmdLDYARr4kQhY0KYIzuOCg4Jnm+DDepgiCA9i9yLo+haO2Ie8JwIWtFmwoBlX+PyNljzCBwAA//+DuCvpAAAABklEQVQDAOZiSHERh+5jAAAAAElFTkSuQmCC" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="brand">FALLWARD</div>
+        <div class="stat"><span class="k">SCORE</span><span class="v" id="score">0</span></div>
+        <div class="stat"><span class="k">SUNSHARDS</span><span class="v" id="shards">0 / 9</span></div>
+      </div>
+
+      <div class="hud-top">
+        <div class="badge" id="gravityBadge">
+          <span class="glyph" id="gravGlyph">↓</span>
+          <span class="label" id="gravLabel">GRAVITY DOWN</span>
+        </div>
+        <div class="pips" id="pips"></div>
+        <div class="hint">G — INVERT</div>
+      </div>
+
+      <div class="hud-right">
+        <div class="meter-label">TETHER <span id="tetherValue">100</span></div>
+        <div class="meter"><div class="fill" id="tetherFill"></div></div>
+        <div class="warn" id="tetherWarn">THE HOLLOW IS DRINKING</div>
+      </div>
+
+      <div class="crosshair" id="crosshair">
+        <i></i><i></i><i></i><i></i>
+      </div>
+
+      <div class="toast" id="toast"></div>
+
+      <div class="hud-bottom">
+        <div class="objective" id="objective">Mine the four sunshards on the lower island.</div>
+        <div class="blockname" id="blockName">Puffstone</div>
+        <div class="hotbar" id="hotbar"></div>
+      </div>
+    </div>
+
+    <div id="title" class="screen">
+      <div class="scrim"></div>
+      <div class="title-inner">
+        <div class="kicker">A VOXEL SANDBOX WITH ONE RULE BENT</div>
+        <h1 class="logo">FALLWARD</h1>
+        <p class="tag">The sky is the floor. The floor is the sky. Nine sunshards went out, and the hollow below is hungry.</p>
+        <div class="twist">
+          <div class="twist-k">THE TWIST</div>
+          <p><b>G</b> turns gravity around. You fall <em>upward</em> onto the inverted island hanging over your head, and walk its underside.</p>
+        </div>
+        <div class="title-actions">
+          <button id="startBtn" class="cta">DESCEND</button>
+          <div class="goal">
+            <span>GOAL</span>
+            <p>Recover <b>9 sunshards</b> — four on the low island, five on the inverted one — and keep your tether alive between them.</p>
+          </div>
+        </div>
+        <div class="controls">
+          <div><b>WASD</b><span>walk</span></div>
+          <div><b>SPACE</b><span>jump</span></div>
+          <div><b>MOUSE</b><span>look</span></div>
+          <div><b>LEFT</b><span>mine</span></div>
+          <div><b>RIGHT</b><span>place</span></div>
+          <div><b>1–8 / WHEEL</b><span>blocks</span></div>
+          <div><b>G</b><span>invert gravity</span></div>
+          <div><b>ESC</b><span>pause</span></div>
+        </div>
+      </div>
+      <div class="title-foot">No installer, no network, no borrowed blocks. Click DESCEND to capture the mouse.</div>
+    </div>
+
+    <div id="pause" class="screen hidden">
+      <div class="card">
+        <div class="kicker">HELD IN THE AIR</div>
+        <h2>PAUSED</h2>
+        <p>Gravity is patient. Your tether is not.</p>
+        <button id="resumeBtn" class="cta">RESUME</button>
+        <div class="foot">or click anywhere</div>
+      </div>
+    </div>
+
+    <div id="over" class="screen hidden">
+      <div class="card">
+        <div class="kicker" id="overKicker">THE HOLLOW KEEPS YOU</div>
+        <h2 id="overTitle">LOST TO THE HOLLOW</h2>
+        <p id="overLine">Your tether ran dry between the islands.</p>
+        <div class="over-stats">
+          <div><span>SCORE</span><b id="overScore">0</b></div>
+          <div><span>SUNSHARDS</span><b id="overShards">0 / 9</b></div>
+          <div><span>TIME</span><b id="overTime">0:00</b></div>
+        </div>
+        <button id="retryBtn" class="cta">DESCEND AGAIN</button>
+        <div class="foot">R or ENTER to restart</div>
+      </div>
+    </div>
+
+    <div id="flash" class="flash"></div>
+    <div id="boot">
+      <div class="boot-inner">
+        <div class="boot-name">FALLWARD</div>
+        <div class="boot-line">RAISING THE ISLANDS…</div>
+      </div>
+    </div>
+
+    <script src="src/noise.js"></script>
+    <script src="src/blocks.js"></script>
+    <script src="src/world.js"></script>
+    <script src="src/mesher.js"></script>
+    <script src="src/renderer.js"></script>
+    <script src="src/input.js"></script>
+    <script src="src/audio.js"></script>
+    <script src="src/player.js"></script>
+    <script src="src/hud.js"></script>
+    <script src="src/shots.js"></script>
+    <script src="src/game.js"></script>
+  </body>
+</html>
